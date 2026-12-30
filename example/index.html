@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome | Jay01-Js.Dev</title>
+    <style>
+        :root {
+            --bg-overlay: rgba(2, 6, 23, 0.78);
+            --card-bg: rgba(15, 23, 42, 0.65);
+            --card-border: rgba(148, 163, 184, 0.22);
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --accent: #38bdf8;
+            --accent-2: #818cf8;
+            --accent-glow: rgba(56, 189, 248, 0.35);
+            --btn-text: #0f172a;
+        }
+
+        [data-theme="light"] {
+            --bg-overlay: rgba(241, 245, 249, 0.85);
+            --card-bg: rgba(255, 255, 255, 0.78);
+            --card-border: rgba(15, 23, 42, 0.14);
+            --text-main: #0f172a;
+            --text-muted: #475569;
+            --accent: #0284c7;
+            --accent-2: #4f46e5;
+            --accent-glow: rgba(2, 132, 199, 0.25);
+            --btn-text: #f8fafc;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            background: #020617;
+            color: var(--text-main);
+            position: relative;
+            transition: background 0.35s ease, color 0.35s ease, opacity 0.45s ease;
+        }
+
+        body.fade-out {
+            opacity: 0;
+            transform: scale(1.03);
+            transition: opacity 0.45s ease, transform 0.45s ease;
+        }
+
+        #bg-canvas { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+        .bg-overlay { position: fixed; inset: 0; background: var(--bg-overlay); backdrop-filter: blur(2px); z-index: 1; transition: background 0.35s ease; }
+
+        .orb { position: fixed; border-radius: 50%; filter: blur(90px); opacity: 0.45; z-index: 0; animation: floatOrb 12s ease-in-out infinite alternate; }
+        .orb-1 { width: 380px; height: 380px; background: var(--accent); top: -100px; left: -100px; }
+        .orb-2 { width: 340px; height: 340px; background: var(--accent-2); bottom: -90px; right: -90px; animation-delay: -6s; }
+
+        .welcome-card {
+            position: relative; z-index: 2; width: min(92%, 680px); padding: 3rem 2.25rem;
+            text-align: center; border-radius: 24px; background: var(--card-bg);
+            border: 1px solid var(--card-border); backdrop-filter: blur(18px);
+            box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.5);
+            animation: cardEnter 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+
+        .theme-btn {
+            position: fixed; top: 20px; right: 20px; z-index: 10; padding: 0.55rem 0.95rem;
+            border-radius: 999px; border: 1px solid var(--card-border); background: var(--card-bg);
+            color: var(--text-main); backdrop-filter: blur(12px); cursor: pointer; font-size: 0.85rem;
+            font-weight: 600; transition: transform 0.2s ease, border-color 0.2s ease;
+        }
+        .theme-btn:hover { transform: translateY(-2px); border-color: var(--accent); }
+
+        .avatar-wrap {
+            position: relative; width: 112px; height: 112px; margin: 0 auto 1.4rem;
+            display: flex; align-items: center; justify-content: center; animation: fadeUp 0.8s ease 0.15s both;
+        }
+        .avatar-ring {
+            position: absolute; inset: -5px; border-radius: 50%;
+            background: conic-gradient(from 0deg, var(--accent), var(--accent-2), transparent, var(--accent));
+            animation: spinRing 4s linear infinite;
+        }
+        .avatar-inner {
+            position: relative; width: 100%; height: 100%; border-radius: 50%; overflow: hidden;
+            background: #0f172a; display: flex; align-items: center; justify-content: center;
+            font-size: 2.4rem; font-weight: 800; color: #fff; border: 3px solid var(--card-bg);
+        }
+        .avatar-inner img { width: 100%; height: 100%; object-fit: cover; }
+        .panel-hidden { display: none; }
+
+        .status-pill {
+            display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.35rem 0.9rem;
+            border-radius: 999px; font-size: 0.8rem; font-weight: 600; color: var(--text-main);
+            background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.35);
+            margin-bottom: 1.1rem; animation: fadeUp 0.8s ease 0.25s both;
+        }
+        .pulse-dot { width: 8px; height: 8px; border-radius: 50%; background: #22c55e; box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7); animation: pulse 1.8s infinite; }
+
+        .brand-tag { font-size: 0.85rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); font-weight: 700; margin-bottom: 0.4rem; animation: fadeUp 0.8s ease 0.32s both; }
+        h1 {
+            font-size: clamp(1.9rem, 5vw, 2.75rem); font-weight: 800; line-height: 1.15; margin-bottom: 0.6rem;
+            background: linear-gradient(120deg, var(--text-main), var(--accent), var(--accent-2));
+            background-size: 200% auto; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+            animation: fadeUp 0.8s ease 0.4s both, gradientShift 6s linear infinite;
+        }
+
+        .typing-line { min-height: 1.6em; font-size: 1.1rem; font-weight: 600; color: var(--accent); margin-bottom: 0.9rem; animation: fadeUp 0.8s ease 0.5s both; }
+        .cursor { display: inline-block; width: 2px; height: 1.05em; background: var(--accent); vertical-align: middle; margin-left: 3px; animation: blink 0.8s infinite; }
+        .bio { font-size: 0.98rem; line-height: 1.65; color: var(--text-muted); max-width: 520px; margin: 0 auto 2rem; animation: fadeUp 0.8s ease 0.6s both; }
+
+        .cta-group { display: flex; flex-wrap: wrap; gap: 0.85rem; justify-content: center; animation: fadeUp 0.8s ease 0.72s both; }
+        .btn {
+            display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+            padding: 0.82rem 1.65rem; border-radius: 12px; font-size: 0.95rem; font-weight: 700;
+            text-decoration: none; cursor: pointer; border: none;
+            transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+        }
+        .btn-primary { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #fff; box-shadow: 0 10px 25px -8px var(--accent-glow); }
+        .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 16px 32px -8px var(--accent-glow); }
+        .btn-outline { background: transparent; color: var(--text-main); border: 1px solid var(--card-border); }
+        .btn-outline:hover { transform: translateY(-3px); border-color: var(--accent); color: var(--accent); }
+
+        .footer-note { margin-top: 1.75rem; font-size: 0.8rem; color: var(--text-muted); animation: fadeUp 0.8s ease 0.85s both; }
+
+        @keyframes cardEnter { from { opacity: 0; transform: translateY(28px) scale(0.95); } to { opacity: 1; transform: translateY(0) scale(1); } }
+        @keyframes fadeUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes spinRing { to { transform: rotate(360deg); } }
+        @keyframes floatOrb { from { transform: translate(0, 0) scale(1); } to { transform: translate(40px, 30px) scale(1.12); } }
+        @keyframes gradientShift { 0% { background-position: 0% center; } 100% { background-position: 200% center; } }
+        @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7); } 70% { box-shadow: 0 0 0 9px rgba(34, 197, 94, 0); } 100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); } }
+        @keyframes blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+
+        @media (max-width: 520px) { .welcome-card { padding: 2.2rem 1.4rem; } .btn { width: 100%; } }
+    </style>
+</head>
+<body>
+
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <canvas id="bg-canvas"></canvas>
+    <div class="bg-overlay"></div>
+
+    <button type="button" class="theme-btn" id="themeToggle" onclick="toggleTheme()">☀️ Light Mode</button>
+
+    <main class="welcome-card">
+        <div class="avatar-wrap">
+            <div class="avatar-ring"></div>
+            <div class="avatar-inner">
+                <img id="welcomeAvatarImg" src="certs/avatar-j.jpg" alt="Juano, Jay Mark S." onerror="this.style.display='none'; document.getElementById('welcomeAvatarInitial').classList.remove('panel-hidden');">
+                <span id="welcomeAvatarInitial" class="panel-hidden">J</span>
+            </div>
+        </div>
+
+        <div class="status-pill">
+            <span class="pulse-dot"></span>
+            Available for Projects • Zamboanga City, Philippines
+        </div>
+
+        <div class="brand-tag">Jay01-Js.Dev</div>
+        <h1>Welcome, I'm Juano, Jay Mark S.</h1>
+
+        <div class="typing-line">
+            <span id="typedText"></span><span class="cursor"></span>
+        </div>
+
+        <p class="bio">Building resilient network infrastructures, web design applications, and AI-integrated systems.</p>
+
+        <div class="cta-group">
+            <a href="portfolio.html" class="btn btn-primary" onclick="enterPortfolio(event, 'portfolio.html')">
+                👦 Enter Portfolio 💻
+            </a>
+            <a href="https://github.com/Jay01-Js" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+                GitHub
+            </a>
+        </div>
+
+        <p class="footer-note">Press <strong>Enter</strong> to jump straight into the portfolio.</p>
+    </main>
+
+    <script>
+        const PORTFOLIO_URL = 'portfolio.html';
+
+        function applyTheme(theme) {
+            document.documentElement.setAttribute('data-theme', theme);
+            const btn = document.getElementById('themeToggle');
+            if (btn) btn.textContent = theme === 'dark' ? '☀️ Light Mode' : '🌙 Dark Blue';
+        }
+
+        function toggleTheme() {
+            const current = document.documentElement.getAttribute('data-theme');
+            const next = current === 'dark' ? 'light' : 'dark';
+            applyTheme(next);
+            localStorage.setItem('portfolio_theme', next);
+        }
+
+        applyTheme(localStorage.getItem('portfolio_theme') || 'dark');
+
+        const savedAvatar = localStorage.getItem('portfolio_avatar_data');
+        if (savedAvatar) {
+            const img = document.getElementById('welcomeAvatarImg');
+            img.src = savedAvatar;
+            img.style.display = 'block';
+            document.getElementById('welcomeAvatarInitial').classList.add('panel-hidden');
+        }
+
+        function enterPortfolio(e, url) {
+            if (e) e.preventDefault();
+            document.body.classList.add('fade-out');
+            setTimeout(() => { window.location.href = url || PORTFOLIO_URL; }, 420);
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') enterPortfolio(null, PORTFOLIO_URL);
+        });
+
+        const roles = [
+            'Graphic Designer & Front end Developer',
+            'Network & Security Enthusiast',
+            'AI & NLP Systems Builder',
+            'UI / Creative Web Designer'
+        ];
+        let roleIdx = 0, charIdx = 0, deleting = false;
+        const typedEl = document.getElementById('typedText');
+
+        function typeLoop() {
+            const current = roles[roleIdx];
+            if (!deleting) {
+                typedEl.textContent = current.substring(0, charIdx + 1);
+                charIdx++;
+                if (charIdx === current.length) {
+                    deleting = true;
+                    setTimeout(typeLoop, 1700);
+                    return;
+                }
+            } else {
+                typedEl.textContent = current.substring(0, charIdx - 1);
+                charIdx--;
+                if (charIdx === 0) {
+                    deleting = false;
+                    roleIdx = (roleIdx + 1) % roles.length;
+                }
+            }
+            setTimeout(typeLoop, deleting ? 40 : 75);
+        }
+        typeLoop();
+
+        const canvas = document.getElementById('bg-canvas');
+        const ctx = canvas.getContext('2d');
+        let width, height, particles = [];
+
+        function resizeCanvas() {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        const count = Math.min(65, Math.floor(window.innerWidth / 22));
+        for (let i = 0; i < count; i++) {
+            particles.push({
+                x: Math.random() * width,
+                y: Math.random() * height,
+                vx: (Math.random() - 0.5) * 0.65,
+                vy: (Math.random() - 0.5) * 0.65,
+                r: Math.random() * 2 + 1
+            });
+        }
+
+        function animateParticles() {
+            ctx.clearRect(0, 0, width, height);
+            const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+            const dotColor = isLight ? 'rgba(2, 132, 199, 0.55)' : 'rgba(56, 189, 248, 0.65)';
+
+            for (let i = 0; i < particles.length; i++) {
+                const p = particles[i];
+                p.x += p.vx;
+                p.y += p.vy;
+
+                if (p.x < 0 || p.x > width) p.vx *= -1;
+                if (p.y < 0 || p.y > height) p.vy *= -1;
+
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                ctx.fillStyle = dotColor;
+                ctx.fill();
+
+                for (let j = i + 1; j < particles.length; j++) {
+                    const p2 = particles[j];
+                    const dist = Math.hypot(p.x - p2.x, p.y - p2.y);
+                    if (dist < 130) {
+                        const alpha = (1 - dist / 130) * (isLight ? 0.18 : 0.28);
+                        ctx.beginPath();
+                        ctx.moveTo(p.x, p.y);
+                        ctx.lineTo(p2.x, p2.y);
+                        ctx.strokeStyle = isLight ? `rgba(2, 132, 199, ${alpha})` : `rgba(56, 189, 248, ${alpha})`;
+                        ctx.lineWidth = 1;
+                        ctx.stroke();
+                    }
+                }
+            }
+            requestAnimationFrame(animateParticles);
+        }
+        animateParticles();
+    </script>
+</body>
+</html>

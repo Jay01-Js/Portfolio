@@ -1,0 +1,931 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Juano, Jay Mark S.👩🏻‍💻🎨 | Portfolio</title>
+    <style>
+        /* ==========================================
+           THEME VARIABLES
+           ========================================== */
+        :root {
+            --bg-image: none;
+            --bg-overlay: rgba(8, 15, 30, 0.78);
+            --bg-fallback: #0b132b;
+            --surface: rgba(17, 27, 49, 0.76);
+            --surface-hover: rgba(24, 38, 68, 0.88);
+            --surface-solid: #111b31;
+            --border: rgba(148, 163, 184, 0.18);
+            --border-strong: rgba(56, 189, 248, 0.45);
+            --text-primary: #f1f5f9;
+            --text-secondary: #94a3b8;
+            --accent: #38bdf8;
+            --accent-hover: #0ea5e9;
+            --accent-soft: rgba(56, 189, 248, 0.14);
+            --success: #22c55e;
+            --error: #000000;
+            --radius-lg: 18px;
+            --radius-md: 12px;
+            --radius-sm: 8px;
+            --shadow: 0 12px 32px rgba(0, 0, 0, 0.32);
+            --transition: 0.22s ease;
+        }
+
+        [data-theme="light"] {
+            --bg-overlay: rgba(241, 245, 249, 0.82);
+            --bg-fallback: #e2e8f0;
+            --surface: rgba(255, 255, 255, 0.82);
+            --surface-hover: rgba(255, 255, 255, 0.96);
+            --surface-solid: #ffffff;
+            --border: rgba(15, 23, 42, 0.12);
+            --border-strong: rgba(2, 132, 199, 0.45);
+            --text-primary: #0f172a;
+            --text-secondary: #475569;
+            --accent: #0284c7;
+            --accent-hover: #0369a1;
+            --accent-soft: rgba(2, 132, 199, 0.12);
+            --shadow: 0 10px 28px rgba(15, 23, 42, 0.1);
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html, body {
+            min-height: 100%;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            color: var(--text-primary);
+            background-color: var(--bg-fallback);
+            background-image: linear-gradient(var(--bg-overlay), var(--bg-overlay)), var(--bg-image);
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            line-height: 1.55;
+            padding: 20px;
+            transition: background-color var(--transition), color var(--transition);
+        }
+
+        a { color: inherit; text-decoration: none; }
+        button, input, textarea { font-family: inherit; color: inherit; }
+
+        .alert {
+            max-width: 1280px;
+            margin: 0 auto 16px;
+            padding: 12px 18px;
+            border-radius: var(--radius-md);
+            background: rgba(34, 197, 94, 0.16);
+            border: 1px solid rgba(34, 197, 94, 0.45);
+            color: var(--text-primary);
+            font-weight: 500;
+            backdrop-filter: blur(12px);
+        }
+
+        .alert-error {
+            background: rgba(239, 68, 68, 0.16);
+            border-color: rgba(239, 68, 68, 0.45);
+        }
+
+        .parent {
+            max-width: 1280px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 360px 1fr;
+            grid-template-areas:
+                "header header"
+                "sidebar main";
+            gap: 20px;
+        }
+
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 22px;
+            box-shadow: var(--shadow);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+        }
+
+        .div1 {
+            grid-area: header;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .div2 {
+            grid-area: sidebar;
+            display: flex;
+            flex-direction: column;
+            gap: 26px;
+            align-self: start;
+        }
+
+        .div3 {
+            grid-area: main;
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        .brand { display: flex; align-items: center; gap: 0.75rem; }
+        .brand h1 { font-size: 1.4rem; font-weight: 700; letter-spacing: -0.02em; }
+        .brand-sub { font-size: 0.85rem; color: var(--text-secondary); }
+        .brand-avatar {
+            width: 52px; height: 52px; border-radius: 50%; overflow: hidden; flex-shrink: 0;
+            border: 2px solid rgba(148, 163, 184, 0.35); background: rgba(15, 23, 42, 0.7);
+            display: flex; align-items: center; justify-content: center; font-weight: 700;
+        }
+        .brand-avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+        .nav-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+
+        .bg-switcher {
+            display: inline-flex;
+            background: rgba(0, 0, 0, 0.18);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            padding: 3px;
+            gap: 3px;
+        }
+        [data-theme="light"] .bg-switcher { background: rgba(15, 23, 42, 0.06); }
+
+        .bg-btn {
+            background: transparent;
+            border: none;
+            padding: 6px 11px;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: all var(--transition);
+        }
+        .bg-btn:hover { color: var(--text-primary); }
+        .bg-btn.active { background: var(--accent); color: #0b132b; font-weight: 600; }
+        [data-theme="light"] .bg-btn.active { color: #ffffff; }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 8px 16px;
+            border-radius: var(--radius-sm);
+            border: 1px solid transparent;
+            background: var(--accent);
+            color: #0b132b;
+            font-size: 0.88rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all var(--transition);
+        }
+        [data-theme="light"] .btn { color: #000000e3; }
+        .btn:hover { background: var(--accent-hover); transform: translateY(-1px); }
+
+        .btn-outline {
+            background: transparent;
+            border-color: var(--border);
+            color: var(--text-primary);
+        }
+        .btn-outline:hover {
+            background: var(--accent-soft);
+            border-color: var(--border-strong);
+            color: var(--text-primary);
+        }
+        .btn-sm { padding: 0.35rem 0.7rem; font-size: 0.82rem; }
+
+        .profile-header { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
+        .avatar {
+            width: 96px; height: 96px; flex-shrink: 0; border-radius: 50%;
+            background: var(--accent-soft); border: 2px solid var(--border-strong);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.75rem; font-weight: 700; color: var(--accent); overflow: hidden;
+        }
+        .avatar-img { width: 100%; height: 100%; object-fit: cover; }
+        .profile-header h2 { font-size: 1.15rem; line-height: 1.3; }
+        .profile-role { font-size: 0.85rem; color: var(--accent); font-weight: 500; margin-top: 2px; }
+        .status-badge { display: inline-flex; align-items: center; gap: 6px; margin-top: 6px; font-size: 0.75rem; color: var(--text-secondary); }
+        .pulse-dot {
+            width: 8px; height: 8px; border-radius: 50%; background: var(--success);
+            box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7); animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.65); }
+            70% { box-shadow: 0 0 0 7px rgba(34, 197, 94, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); }
+        }
+
+        .avatar-upload-form { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.65rem; }
+        .bio { font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 10px; }
+        .hobbies { font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 16px; }
+        .profile-links { display: flex; gap: 10px; flex-wrap: wrap; }
+
+        .section-title { font-size: 1.1rem; font-weight: 700; margin-bottom: 14px; }
+        .skill-item { margin-bottom: 14px; }
+        .skill-item:last-child { margin-bottom: 0; }
+        .skill-info { display: flex; justify-content: space-between; font-size: 0.84rem; margin-bottom: 6px; }
+        .skill-cat { color: var(--text-secondary); font-weight: 400; }
+        .progress-bar { height: 8px; background: rgba(148, 163, 184, 0.18); border-radius: 999px; overflow: hidden; }
+        .progress-fill { height: 100%; width: 0; background: linear-gradient(90deg, var(--accent), #6366f1); border-radius: 999px; transition: width 0.9s cubic-bezier(0.22, 1, 0.36, 1); }
+
+        .section-header { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+        .section-header .section-title { margin-bottom: 0; }
+        .tab-group { display: inline-flex; gap: 6px; background: rgba(0, 0, 0, 0.16); padding: 4px; border-radius: var(--radius-sm); border: 1px solid var(--border); }
+        [data-theme="light"] .tab-group { background: rgba(15, 23, 42, 0.06); }
+        .tab-btn { background: transparent; border: none; padding: 7px 14px; border-radius: 6px; font-size: 0.84rem; font-weight: 600; color: var(--text-secondary); cursor: pointer; transition: all var(--transition); }
+        .tab-btn.active { background: var(--accent); color: #0b132b; }
+        [data-theme="light"] .tab-btn.active { color: #ffffff; }
+
+        .project-toolbar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-bottom: 18px; }
+        .filter-group { display: flex; flex-wrap: wrap; gap: 8px; }
+        .filter-btn { background: transparent; border: 1px solid var(--border); padding: 6px 12px; border-radius: 999px; font-size: 0.8rem; font-weight: 500; color: var(--text-secondary); cursor: pointer; transition: all var(--transition); }
+        .filter-btn:hover { border-color: var(--border-strong); color: var(--text-primary); }
+        .filter-btn.active { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+
+        .search-input { width: 240px; max-width: 100%; padding: 8px 12px; border-radius: var(--radius-sm); border: 1px solid var(--border); background: rgba(0, 0, 0, 0.16); font-size: 0.85rem; outline: none; transition: border-color var(--transition); }
+        [data-theme="light"] .search-input { background: rgba(255, 255, 255, 0.9); }
+        .search-input:focus { border-color: var(--accent); }
+        .panel-hidden { display: none !important; }
+
+        .project-grid, .cert-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+        .project-card, .cert-card {
+            background: rgba(0, 0, 0, 0.14); border: 1px solid var(--border); border-radius: var(--radius-md);
+            padding: 18px; display: flex; flex-direction: column; justify-content: space-between; gap: 14px;
+            cursor: pointer; transition: transform var(--transition), border-color var(--transition), background var(--transition);
+        }
+        [data-theme="light"] .project-card, [data-theme="light"] .cert-card { background: rgba(255, 255, 255, 0.72); }
+        .project-card:hover, .cert-card:hover { transform: translateY(-3px); border-color: var(--border-strong); background: var(--surface-hover); }
+
+        .project-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; }
+        .project-category, .cert-date { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--accent); }
+        .project-metric { font-size: 0.72rem; padding: 2px 8px; border-radius: 999px; background: var(--accent-soft); color: var(--text-primary); font-weight: 600; }
+        .project-title, .cert-card h3 { font-size: 1rem; margin-bottom: 6px; }
+        .project-card p, .cert-card p { font-size: 0.85rem; color: var(--text-secondary); }
+        .tech-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+        .tech-tag { font-size: 0.72rem; padding: 3px 8px; border-radius: 6px; background: rgba(148, 163, 184, 0.14); border: 1px solid var(--border); color: var(--text-primary); }
+        .empty-state { grid-column: 1 / -1; text-align: center; padding: 36px 20px; color: var(--text-secondary); border: 1px dashed var(--border); border-radius: var(--radius-md); }
+
+        .cert-thumb-wrap {
+            position: relative; width: 100%; aspect-ratio: 16 / 10; border-radius: 10px;
+            overflow: hidden; margin-bottom: 0.75rem; background: rgba(15, 23, 42, 0.55);
+            border: 1px solid rgba(148, 163, 184, 0.2);
+        }
+        .cert-thumb { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.35s ease; }
+        .cert-card:hover .cert-thumb { transform: scale(1.04); }
+        .cert-badge {
+            position: absolute; right: 8px; bottom: 8px; padding: 3px 8px; font-size: 0.72rem;
+            border-radius: 999px; background: rgba(15, 23, 42, 0.85); color: #f8fafc;
+        }
+
+        .modal-overlay {
+            position: fixed; inset: 0; background: rgba(0, 0, 0, 0.65); backdrop-filter: blur(6px);
+            display: none; align-items: center; justify-content: center; padding: 20px; z-index: 1000;
+        }
+        .modal-overlay.active { display: flex; }
+        .modal-box {
+            width: 100%; max-width: 480px; background: var(--surface-solid); border: 1px solid var(--border);
+            border-radius: var(--radius-lg); padding: 24px; box-shadow: var(--shadow); animation: modalIn 0.2s ease;
+        }
+        .modal-overlay.active .cert-modal-box { animation: certPopIn 0.26s cubic-bezier(0.22, 1, 0.36, 1) both; }
+        @keyframes modalIn {
+            from { opacity: 0; transform: translateY(10px) scale(0.98); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        @keyframes certPopIn {
+            from { opacity: 0; transform: translateY(10px) scale(0.96); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .modal-title { font-size: 1.25rem; margin-bottom: 12px; }
+        .modal-meta { margin-top: 4px; }
+        .modal-desc { font-size: 0.92rem; color: var(--text-secondary); margin-bottom: 14px; }
+        .modal-issuer, .modal-tags { font-size: 0.85rem; color: var(--text-primary); margin-bottom: 12px; font-weight: 500; }
+        .modal-box form { display: flex; flex-direction: column; gap: 10px; }
+        .modal-box label { font-size: 0.82rem; font-weight: 600; color: var(--text-secondary); margin-top: 4px; }
+        .modal-box input, .modal-box textarea {
+            width: 100%; padding: 9px 12px; border-radius: var(--radius-sm); border: 1px solid var(--border);
+            background: rgba(0, 0, 0, 0.16); font-size: 0.9rem; outline: none; resize: vertical;
+        }
+        [data-theme="light"] .modal-box input, [data-theme="light"] .modal-box textarea { background: #f8fafc; }
+        .modal-box input:focus, .modal-box textarea:focus { border-color: var(--accent); }
+        .modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 14px; }
+
+        .cert-viewer {
+            margin: 0.85rem 0 1rem; border-radius: 12px; overflow: hidden;
+            border: 1px solid rgba(148, 163, 184, 0.25); background: rgba(2, 6, 23, 0.75);
+            min-height: 220px; max-height: 62vh; display: flex; align-items: center; justify-content: center;
+        }
+        .cert-viewer img { width: 100%; height: auto; max-height: 62vh; object-fit: contain; cursor: zoom-in; transition: transform 0.3s ease; }
+        .cert-viewer img.zoomed { transform: scale(1.45); cursor: zoom-out; }
+        .cert-fallback { padding: 1.5rem; text-align: center; font-size: 0.92rem; opacity: 0.88; }
+
+        @media (max-width: 900px) {
+            .parent { grid-template-columns: 1fr; grid-template-areas: "header" "sidebar" "main"; }
+        }
+        @media (max-width: 560px) {
+            body { padding: 12px; }
+            .card { padding: 16px; }
+            .search-input { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="globalAlert" class="alert panel-hidden"></div>
+
+    <div class="parent">
+        <header class="card div1">
+            <a href="portfolio.html" class="brand">
+                <div class="brand-avatar">
+                    <img id="brandAvatarImg" src="assets/avatar-j.jpg" alt="Juano, Jay Mark S." onerror="this.style.display='none'; document.getElementById('brandAvatarInitial').classList.remove('panel-hidden');">
+                    <span id="brandAvatarInitial" class="panel-hidden">J</span>
+                </div>
+                <div>
+                    <h1>Jay01-Js.Dev</h1>
+                    <p class="brand-sub">Portfolio &amp; Systems Lab</p>
+                </div>
+            </a>
+            <div class="nav-actions">
+                <a href="index.html" class="btn btn-outline">Welcome</a>
+                <div class="bg-switcher" role="group" aria-label="Background image switcher">
+                    <button type="button" class="bg-btn" data-bg="grid" onclick="setBackground('grid')">Sky</button>
+                    <button type="button" class="bg-btn" data-bg="network" onclick="setBackground('network')">Network</button>
+                    <button type="button" class="bg-btn" data-bg="wave" onclick="setBackground('wave')">Waves</button>
+                </div>
+                <button type="button" class="btn btn-outline" id="themeToggle" onclick="toggleTheme()">☀️ Light Mode</button>
+                <button type="button" class="btn" onclick="openModal('contactModal')">✉️ Hire Me</button>
+            </div>
+        </header>
+
+        <!-- DIV 2: Profile & Technical Skills -->
+        <section class="card div2">
+            <div class="profile-block">
+                <div id="avatarAlert" class="alert panel-hidden"></div>
+
+                <div class="profile-header">
+                    <div class="avatar">
+                        <img
+                            id="avatarPreview"
+                            src="assets/avatar-j.jpg"
+                            alt="Juano, Jay Mark S."
+                            class="avatar-img"
+                            onerror="this.classList.add('panel-hidden'); document.getElementById('avatarInitial').classList.remove('panel-hidden');"
+                        >
+                        <span id="avatarInitial" class="panel-hidden">J</span>
+                    </div>
+                    <div>
+                        <h2>Juano, Jay Mark S.👩🏻‍💻🎨</h2>
+                        <p class="profile-role">Graphic Designer &amp; Front end Developer</p>
+                        <div class="status-badge">
+                            <span class="pulse-dot"></span> Available for Projects • Zamboanga City, Philippines
+                        </div>
+
+                        <div class="avatar-upload-form">
+                            <label class="btn btn-outline btn-sm" for="avatarFileInput">Choose Photo</label>
+                            <input
+                                type="file"
+                                id="avatarFileInput"
+                                accept="image/jpeg,image/png,image/webp"
+                                class="panel-hidden"
+                                onchange="previewAvatarUpload(this)"
+                            >
+                            <button type="button" id="avatarSaveBtn" class="btn btn-sm panel-hidden" onclick="saveAvatarLocally()">Save Photo</button>
+                        </div>
+                    </div>
+                </div>
+                <p class="bio">Building resilient network infrastructures, web design applications, and AI-integrated systems.</p>
+                <p class="hobbies"><strong>Hobbies:</strong> Playing music, Singing 🔎 Cooking</p>
+                <div class="profile-links">
+                    <a href="https://github.com/Jay01-Js" target="_blank" rel="noopener noreferrer" class="btn btn-outline">GitHub</a>
+                    <a href="https://mail.google.com/mail/#inbox/?view=cm&amp;fs=1&amp;to=jayjuano2001%40gmail.com" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Email</a>
+                </div>
+            </div>
+
+            <div class="skills-block">
+                <h2 class="section-title">Technical Skills</h2>
+                <div id="skillsContainer"></div>
+            </div>
+        </section>
+
+        <!-- DIV 3: Featured Projects & Certificates Tabs -->
+        <section class="card div3">
+            <div class="section-header">
+                <h2 class="section-title">Showcase</h2>
+                <div class="tab-group" role="tablist">
+                    <button type="button" class="tab-btn active" id="tabProjects" onclick="switchTab('projects')">
+                        Featured Projects (4)
+                    </button>
+                    <button type="button" class="tab-btn" id="tabCerts" onclick="switchTab('certs')">
+                        Certificates (5)
+                    </button>
+                </div>
+            </div>
+
+            <!-- Projects Panel -->
+            <div id="projectsPanel">
+                <div class="project-toolbar">
+                    <div class="filter-group" id="filterGroup"></div>
+                    <input
+                        type="search"
+                        id="projectSearch"
+                        class="search-input"
+                        placeholder="Search by title or stack..."
+                        aria-label="Search projects"
+                        oninput="applyProjectFilters()"
+                    >
+                </div>
+
+                <div class="project-grid" id="projectGrid">
+                    <div id="projectEmptyState" class="empty-state panel-hidden">
+                        No projects match your current filter and search query.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Certificates Panel -->
+            <div id="certsPanel" class="panel-hidden">
+                <div class="cert-grid" id="certGrid"></div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Project Details Modal -->
+    <div class="modal-overlay" id="projectModal" onclick="closeOnOverlay(event, 'projectModal')">
+        <div class="modal-box">
+            <div class="project-category" id="mProjCat"></div>
+            <h2 id="mProjTitle" class="modal-title modal-meta"></h2>
+            <p id="mProjSummary" class="modal-desc modal-summary"></p>
+            <p id="mProjTags" class="modal-issuer modal-tags"></p>
+            <div class="modal-actions">
+                <a id="mProjRepo" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-outline">View Repo</a>
+                <button type="button" class="btn" onclick="closeModal('projectModal')">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Certificate Details Modal -->
+    <div class="modal-overlay" id="certModal" onclick="closeOnOverlay(event, 'certModal')">
+        <div class="modal-box cert-modal-box">
+            <div class="cert-date" id="mCertMeta"></div>
+            <h2 id="mCertTitle" class="modal-title modal-meta"></h2>
+            <p id="mCertIssuer" class="modal-issuer"></p>
+            <div class="cert-viewer">
+                <img id="mCertImage" src="" alt="" onclick="toggleCertZoom(this)" onerror="handleCertImageError()">
+                <div id="mCertFallback" class="cert-fallback panel-hidden">
+                    Certificate image not found in <code>assets/certs/</code>. Check the filename (.jpg or .png) or open the PDF below.
+                </div>
+            </div>
+            <p id="mCertDesc" class="modal-desc"></p>
+            <div class="modal-actions">
+                <a id="mCertPdf" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Open PDF</a>
+                <button type="button" class="btn" onclick="closeModal('certModal')">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Contact Modal -->
+    <div class="modal-overlay" id="contactModal" onclick="closeOnOverlay(event, 'contactModal')">
+        <div class="modal-box">
+            <h2 class="modal-title">Send a Message</h2>
+            <form id="contactForm" onsubmit="handleContactSubmit(event)">
+                <label>Your Name</label>
+                <input type="text" id="senderName" required placeholder="John Doe">
+                <label>Email</label>
+                <input type="email" id="senderEmail" required placeholder="john@example.com">
+                <label>Message</label>
+                <textarea id="senderMessage" rows="3" required placeholder="Let's work together..."></textarea>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-outline" onclick="closeModal('contactModal')">Cancel</button>
+                    <button type="submit" class="btn">Send Message</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        const PORTFOLIO_BACKGROUNDS = {
+            grid: { label: 'Sky', url: 'assets/certs/bg-sky.jpg' },
+            network: { label: 'Network', url: 'assets/certs/network.jpg' },
+            wave: { label: 'Waves', url: 'assets/certs/wave.jpg' }
+        };
+
+        const SKILLS = [
+            { name: 'PHP & MySQL', level: 90, category: 'Backend' },
+            { name: 'Python / Flask / ML', level: 85, category: 'AI & NLP' },
+            { name: 'HTML / CSS / JS', level: 88, category: 'Frontend' },
+            { name: 'Networking & Firewalls', level: 82, category: 'Infrastructure' },
+            { name: 'Embedded / Arduino', level: 80, category: 'Hardware' }
+        ];
+
+        const PROJECT_CATEGORIES = ['All', 'AI & NLP', 'Networking', 'Hardware', 'Web'];
+
+        const PROJECTS = [
+            {
+                title: 'AI-Integrated Incident Reporting (DRRMO)',
+                category: 'AI & NLP',
+                metric: '0.98 F1-Score',
+                summary: 'Dialect-to-English incident translation and insight pipeline combining PHP/MySQL, Flask, and fine-tuned mBERT.',
+                stack: ['PHP', 'MySQL', 'Flask', 'mBERT'],
+                repo: 'https://github.com/Jay01-Js/F1-Score'
+            },
+            {
+                title: 'Two-Branch Enterprise Network Lab',
+                category: 'Networking',
+                metric: 'VLAN + Firewall',
+                summary: 'On-premise multi-branch topology with segmented subnets, DNS/HTTP hosting, and perimeter firewall rules.',
+                stack: ['Routing', 'Firewall', 'DNS', 'Subnetting'],
+                repo: 'https://github.com/yourusername/network-lab'
+            },
+            {
+                title: 'Obstacle-Avoiding Otto Robot',
+                category: 'Hardware',
+                metric: '4-Servo + Sonar',
+                summary: 'Microcontroller gait controller driving PCA9685 PWM servos with HC-SR04 ultrasonic avoidance.',
+                stack: ['Pico W', 'C++', 'PCA9685', 'HC-SR04'],
+                repo: 'https://github.com/Jay01-Js/Otto-Robot'
+            },
+            {
+                title: 'Campus Helpdesk Portal',
+                category: 'Web',
+                metric: 'RBAC + Ticketing',
+                summary: 'Ticket tracking web app with role-based queues, SLA timers, and MySQL reporting.',
+                stack: ['PHP', 'MySQL', 'JS', 'REST'],
+                repo: 'https://github.com/yourusername/helpdesk'
+            }
+        ];
+
+        const CERTIFICATES = [
+            {
+                title: 'Networking Basics',
+                issuer: 'Cisco Networking Academy • DICT-ITU DTC Initiative',
+                instructor: 'Gerald Silen',
+                date: '29 Aug 2026',
+                id: '343384b2-91d6-4604-a014-62e79f7a15e5',
+                image: 'assets/certs/networking-basics.png',
+                pdf: 'assets/certs/Networking_Basics_certificate_jayjuano2001-gmail-com_343384b2-91d6-4604-a014-62e79f7a15e5.pdf',
+                desc: 'Awarded to Jay Mark Juano for successfully completing Networking Basics through the Cisco Networking Academy program.'
+            },
+            {
+                title: 'Network Technician Career Path Exam',
+                issuer: 'Cisco Networking Academy • DICT-ITU DTC Initiative',
+                instructor: 'Gerald Silen',
+                date: '30 Aug 2026',
+                id: '159dcd9e-db08-424b-ad9b-7af833cddbdd',
+                image: 'assets/certs/network-technician-career-path.png',
+                pdf: 'assets/certs/Network_Technician_Career_Path_certificate_jayjuano2001-gmail-com_159dcd9e-db08-424b-ad9b-7af833cddbdd.pdf',
+                desc: 'Awarded to Jay Mark Juano for successfully completing the Network Technician Career Path Exam through the Cisco Networking Academy program.'
+            },
+            {
+                title: 'Networking Devices and Initial Configuration',
+                issuer: 'Cisco Networking Academy • DICT-ITU DTC Initiative',
+                instructor: 'Gerald Silen',
+                date: '30 Aug 2026',
+                id: '0823d7bf-49f9-4374-80e2-7a46cb0717da',
+                image: 'assets/certs/networking-devices-initial-config.png',
+                pdf: 'assets/certs/Networking_Devices_and_Initial_Configuration_certificate_jayjuano2001-gmail-com_0823d7bf-49f9-4374-80e2-7a46cb0717da.pdf',
+                desc: 'Awarded to Jay Mark Juano for successfully completing Networking Devices and Initial Configuration through the Cisco Networking Academy program.'
+            },
+            {
+                title: 'Network Addressing and Basic Troubleshooting',
+                issuer: 'Cisco Networking Academy • DICT-ITU DTC Initiative',
+                instructor: 'Gerald Silen',
+                date: '30 Aug 2026',
+                id: '800e5050-e9a5-49fd-bc03-7859db28492e',
+                image: 'assets/certs/network-addressing-troubleshooting.png',
+                pdf: 'assets/certs/Network_Addressing_and_Basic_Troubleshooting_certificate_jayjuano2001-gmail-com_800e5050-e9a5-49fd-bc03-7859db28492e.pdf',
+                desc: 'Awarded to Jay Mark Juano for successfully completing Network Addressing and Basic Troubleshooting through the Cisco Networking Academy program.'
+            },
+            {
+                title: 'Network Support and Security',
+                issuer: 'Cisco Networking Academy • DICT-ITU DTC Initiative',
+                instructor: 'Gerald Silen',
+                date: '30 Aug 2026',
+                id: 'bc610100-54f1-4855-8d66-b3bf4ff7a68c',
+                image: 'certs/network-support-security.png',
+                pdf: 'certs/Network_Support_and_Security_certificate_jayjuano2001-gmail-com_bc610100-54f1-4855-8d66-b3bf4ff7a68c.pdf',
+                desc: 'Awarded to Jay Mark Juano for successfully completing Network Support and Security through the Cisco Networking Academy program.'
+            }
+        ];
+
+        const BG_STORAGE_KEY = 'portfolio_bg';
+        const THEME_STORAGE_KEY = 'portfolio_theme';
+        const AVATAR_STORAGE_KEY = 'portfolio_avatar_data';
+        let activeCategory = 'All';
+        let pendingAvatarDataUrl = null;
+
+        function renderSkills() {
+            const container = document.getElementById('skillsContainer');
+            container.innerHTML = SKILLS.map(skill => `
+                <div class="skill-item">
+                    <div class="skill-info">
+                        <span><strong>${escapeHtml(skill.name)}</strong> <span class="skill-cat">• ${escapeHtml(skill.category)}</span></span>
+                        <span>${skill.level}%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" data-width="${skill.level}%"></div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderFilters() {
+            const group = document.getElementById('filterGroup');
+            group.innerHTML = PROJECT_CATEGORIES.map((cat, i) => `
+                <button type="button" class="filter-btn ${i === 0 ? 'active' : ''}" onclick="filterProjects('${escapeHtml(cat)}', this)">
+                    ${escapeHtml(cat)}
+                </button>
+            `).join('');
+        }
+
+        function renderProjects() {
+            const grid = document.getElementById('projectGrid');
+            const emptyState = document.getElementById('projectEmptyState');
+            const cardsHtml = PROJECTS.map((project, idx) => `
+                <article
+                    class="project-card"
+                    data-category="${escapeHtml(project.category)}"
+                    data-title="${escapeHtml(project.title)}"
+                    data-stack="${escapeHtml(project.stack.join(' '))}"
+                    data-summary="${escapeHtml(project.summary)}"
+                    onclick="showProject(PROJECTS[${idx}])"
+                >
+                    <div>
+                        <div class="project-top">
+                            <span class="project-category">${escapeHtml(project.category)}</span>
+                            <span class="project-metric">${escapeHtml(project.metric)}</span>
+                        </div>
+                        <h3 class="project-title">${escapeHtml(project.title)}</h3>
+                        <p>${escapeHtml(project.summary)}</p>
+                    </div>
+                    <div class="tech-tags">
+                        ${project.stack.map(tag => `<span class="tech-tag">${escapeHtml(tag)}</span>`).join('')}
+                    </div>
+                </article>
+            `).join('');
+            grid.innerHTML = cardsHtml;
+            grid.appendChild(emptyState);
+        }
+
+        function renderCerts() {
+            const grid = document.getElementById('certGrid');
+            grid.innerHTML = CERTIFICATES.map((cert, idx) => `
+                <div class="cert-card" onclick="showCert(CERTIFICATES[${idx}])">
+                    <div class="cert-thumb-wrap">
+                        <img
+                            src="${escapeHtml(cert.image)}"
+                            alt="${escapeHtml(cert.title)} certificate preview"
+                            class="cert-thumb"
+                            loading="lazy"
+                            onerror="this.closest('.cert-thumb-wrap').style.display='none'"
+                        >
+                        <span class="cert-badge">View Picture</span>
+                    </div>
+                    <div class="cert-date">${escapeHtml(cert.date)} • ${escapeHtml(cert.id)}</div>
+                    <h3>${escapeHtml(cert.title)}</h3>
+                    <p>${escapeHtml(cert.issuer)}</p>
+                </div>
+            `).join('');
+        }
+
+        function escapeHtml(str) {
+            return String(str).replace(/[&<>"']/g, s => ({
+                '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+            }[s]));
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            renderSkills();
+            renderFilters();
+            renderProjects();
+            renderCerts();
+
+            document.querySelectorAll('.progress-fill').forEach(bar => {
+                setTimeout(() => {
+                    bar.style.width = bar.getAttribute('data-width');
+                }, 200);
+            });
+
+            const savedAvatar = localStorage.getItem(AVATAR_STORAGE_KEY);
+            if (savedAvatar) {
+                applyAvatarSrc(savedAvatar);
+            }
+
+            const savedTheme = localStorage.getItem(THEME_STORAGE_KEY) || 'dark';
+            applyTheme(savedTheme);
+
+            const defaultBgKey = Object.keys(PORTFOLIO_BACKGROUNDS)[0] || '';
+            const savedBg = localStorage.getItem(BG_STORAGE_KEY) || defaultBgKey;
+            if (savedBg) setBackground(savedBg, false);
+
+            applyProjectFilters();
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                document.querySelectorAll('.modal-overlay.active').forEach(modal => {
+                    closeModal(modal.id);
+                });
+            }
+        });
+
+        function applyAvatarSrc(src) {
+            const img = document.getElementById('avatarPreview');
+            const initial = document.getElementById('avatarInitial');
+            const brandImg = document.getElementById('brandAvatarImg');
+            const brandInitial = document.getElementById('brandAvatarInitial');
+
+            img.src = src;
+            img.classList.remove('panel-hidden');
+            if (initial) initial.classList.add('panel-hidden');
+
+            brandImg.src = src;
+            brandImg.style.display = 'block';
+            if (brandInitial) brandInitial.classList.add('panel-hidden');
+        }
+
+        function previewAvatarUpload(input) {
+            const file = input.files && input.files[0];
+            if (!file) return;
+
+            if (file.size > 5 * 1024 * 1024) {
+                showAlert('avatarAlert', 'Image must be 5 MB or smaller.', true);
+                return;
+            }
+
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                pendingAvatarDataUrl = e.target.result;
+                applyAvatarSrc(pendingAvatarDataUrl);
+                document.getElementById('avatarSaveBtn').classList.remove('panel-hidden');
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function saveAvatarLocally() {
+            if (!pendingAvatarDataUrl) return;
+            try {
+                localStorage.setItem(AVATAR_STORAGE_KEY, pendingAvatarDataUrl);
+                document.getElementById('avatarSaveBtn').classList.add('panel-hidden');
+                showAlert('avatarAlert', 'Profile photo updated (saved in browser).', false);
+            } catch (err) {
+                showAlert('avatarAlert', 'Image too large to save in browser storage.', true);
+            }
+        }
+
+        function handleContactSubmit(e) {
+            e.preventDefault();
+            const sender = document.getElementById('senderName').value.trim() || 'Guest';
+            closeModal('contactModal');
+            document.getElementById('contactForm').reset();
+            showAlert('globalAlert', `Thanks, ${sender}! Your message has been received.`, false);
+        }
+
+        function showAlert(elId, message, isError) {
+            const alertBox = document.getElementById(elId);
+            alertBox.textContent = message;
+            alertBox.classList.toggle('alert-error', isError);
+            alertBox.classList.remove('panel-hidden');
+            if (!isError) {
+                setTimeout(() => {
+                    alertBox.classList.add('panel-hidden');
+                }, 3000);
+            }
+        }
+
+        function setBackground(bgKey, persist = true) {
+            const fallbackKey = Object.keys(PORTFOLIO_BACKGROUNDS)[0];
+            const selected = PORTFOLIO_BACKGROUNDS[bgKey] || PORTFOLIO_BACKGROUNDS[fallbackKey];
+            if (!selected || !selected.url) return;
+
+            const resolvedKey = PORTFOLIO_BACKGROUNDS[bgKey] ? bgKey : fallbackKey;
+            const safeUrl = String(selected.url).replace(/"/g, '%22');
+            document.documentElement.style.setProperty('--bg-image', `url("${safeUrl}")`);
+
+            document.querySelectorAll('.bg-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.getAttribute('data-bg') === resolvedKey);
+            });
+
+            if (persist) localStorage.setItem(BG_STORAGE_KEY, resolvedKey);
+        }
+
+        function toggleTheme() {
+            const current = document.documentElement.getAttribute('data-theme');
+            const next = current === 'dark' ? 'light' : 'dark';
+            applyTheme(next);
+            localStorage.setItem(THEME_STORAGE_KEY, next);
+        }
+
+        function applyTheme(theme) {
+            document.documentElement.setAttribute('data-theme', theme);
+            const btn = document.getElementById('themeToggle');
+            if (btn) btn.textContent = theme === 'dark' ? '☀️ Light Mode' : '🌙 Dark Blue';
+        }
+
+        function switchTab(tabName) {
+            const projectsPanel = document.getElementById('projectsPanel');
+            const certsPanel = document.getElementById('certsPanel');
+            const tabProjects = document.getElementById('tabProjects');
+            const tabCerts = document.getElementById('tabCerts');
+
+            const showProjects = tabName === 'projects';
+            projectsPanel.classList.toggle('panel-hidden', !showProjects);
+            certsPanel.classList.toggle('panel-hidden', showProjects);
+            tabProjects.classList.toggle('active', showProjects);
+            tabCerts.classList.toggle('active', !showProjects);
+        }
+
+        function filterProjects(category, buttonEl) {
+            activeCategory = category;
+            document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+            if (buttonEl) buttonEl.classList.add('active');
+            applyProjectFilters();
+        }
+
+        function applyProjectFilters() {
+            const query = (document.getElementById('projectSearch')?.value || '').trim().toLowerCase();
+            const emptyState = document.getElementById('projectEmptyState');
+            let visibleCount = 0;
+
+            document.querySelectorAll('.project-card').forEach(card => {
+                const cardCat = (card.getAttribute('data-category') || '').toLowerCase();
+                const title = (card.getAttribute('data-title') || '').toLowerCase();
+                const stack = (card.getAttribute('data-stack') || '').toLowerCase();
+                const summary = (card.getAttribute('data-summary') || '').toLowerCase();
+
+                const matchesCategory = activeCategory === 'All' || cardCat === activeCategory.toLowerCase();
+                const matchesQuery = !query || title.includes(query) || stack.includes(query) || summary.includes(query) || cardCat.includes(query);
+
+                const show = matchesCategory && matchesQuery;
+                card.style.display = show ? 'flex' : 'none';
+                if (show) visibleCount++;
+            });
+
+            if (emptyState) emptyState.classList.toggle('panel-hidden', visibleCount > 0);
+        }
+
+        function openModal(id) { document.getElementById(id)?.classList.add('active'); }
+
+        function closeModal(id) {
+            document.getElementById(id)?.classList.remove('active');
+            if (id === 'certModal') document.getElementById('mCertImage').classList.remove('zoomed');
+        }
+
+        function closeOnOverlay(e, id) { if (e.target.id === id) closeModal(id); }
+
+        function showProject(project) {
+            document.getElementById('mProjCat').textContent = project.category + (project.metric ? ' • ' + project.metric : '');
+            document.getElementById('mProjTitle').textContent = project.title;
+            document.getElementById('mProjSummary').textContent = project.summary;
+            document.getElementById('mProjTags').textContent = 'Stack: ' + (project.stack || []).join(', ');
+
+            const repoLink = document.getElementById('mProjRepo');
+            if (project.repo) {
+                repoLink.href = project.repo;
+                repoLink.style.display = 'inline-flex';
+            } else {
+                repoLink.style.display = 'none';
+            }
+            openModal('projectModal');
+        }
+
+        function showCert(cert) {
+            const instructorText = cert.instructor ? ` • Instructor: ${cert.instructor}` : '';
+            document.getElementById('mCertMeta').textContent = `${cert.date} • ${cert.id}`;
+            document.getElementById('mCertTitle').textContent = cert.title;
+            document.getElementById('mCertIssuer').textContent = cert.issuer + instructorText;
+            document.getElementById('mCertDesc').textContent = cert.desc;
+
+            const img = document.getElementById('mCertImage');
+            const fallback = document.getElementById('mCertFallback');
+            img.classList.remove('zoomed', 'panel-hidden');
+            fallback.classList.add('panel-hidden');
+            img.alt = cert.title + ' certificate';
+            img.src = cert.image || '';
+
+            const pdfLink = document.getElementById('mCertPdf');
+            if (cert.pdf) {
+                pdfLink.href = cert.pdf;
+                pdfLink.style.display = 'inline-block';
+            } else {
+                pdfLink.style.display = 'none';
+            }
+            openModal('certModal');
+        }
+
+        function toggleCertZoom(imgEl) { imgEl.classList.toggle('zoomed'); }
+
+        function handleCertImageError() {
+            document.getElementById('mCertImage').classList.add('panel-hidden');
+            document.getElementById('mCertFallback').classList.remove('panel-hidden');
+        }
+    </script>
+</body>
+</html>
